@@ -18,3 +18,12 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
 - Nenhum dado sai do dispositivo sem necessidade declarada (ver PRIVACY.md).
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## Produto, persona e métricas (ESP-01)
+
+Jobs-to-be-done (JTBD): Quando recebo uma proposta que promete ganho e pede Pix, quero um veredito sinal por sinal e um roteiro de saída, para não pagar a isca nem perder mais se já paguei.
+
+Métrica North Star: Verificações concluídas com veredito e roteiro lidos até o fim, medido localmente sem telemetria de terceiros.
+
+Métrica de guarda: Nenhum veredito libera pagamento sem os sinais conferidos e nenhum dado sai do aparelho.
+

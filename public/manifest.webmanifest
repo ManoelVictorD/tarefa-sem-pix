@@ -1,1 +1,55 @@
-{"background_color": "#efe9fb", "description": "Confira se a proposta de tarefa ou vaga é golpe: ganho pequeno de isca, Pix cada vez maior, saldo travado e taxa para trabalhar. Tudo local, ferramenta educativa.", "display": "standalone", "icons": [{"purpose": "any", "sizes": "192x192", "src": "icons/icon-192.png", "type": "image/png"}, {"purpose": "any", "sizes": "512x512", "src": "icons/icon-512.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "512x512", "src": "icons/maskable-512.png", "type": "image/png"}], "lang": "pt-BR", "name": "Tarefa Sem Pix", "orientation": "portrait", "scope": "./", "short_name": "Sem Pix", "start_url": "./", "theme_color": "#241433"}
+{
+  "background_color": "#efe9fb",
+  "description": "Confira se a proposta de tarefa ou vaga é golpe: ganho pequeno de isca, Pix cada vez maior, saldo travado e taxa para trabalhar. Tudo local, ferramenta educativa.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Tarefa Sem Pix",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Sem Pix",
+  "start_url": "./",
+  "theme_color": "#241433",
+  "screenshots": [
+    {
+      "src": "screenshots/resultado-desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    },
+    {
+      "src": "screenshots/resultado-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela principal no celular"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Conferir proposta",
+      "short_name": "Conferir proposta",
+      "url": "./#conferir"
+    }
+  ]
+}
