@@ -69,11 +69,12 @@ describe('trava estática do nascimento', () => {
 });
 
 describe('regressão: nascimento 19/12/2026', () => {
-  it('service worker: isShell exato (sem endsWith vazio), shell network-first, cache v1', () => {
+  it('service worker: isShell exato (sem endsWith vazio), shell network-first, cache v2 com observabilidade', () => {
     const sw = ler('public/sw.js');
     expect(sw).not.toContain("endsWith(p.replace('./', ''))");
     expect(sw).toContain("rel === p.replace('./', '')");
-    expect(sw).toContain('tarefa-sem-pix-v1');
+    expect(sw).toContain('tarefa-sem-pix-v2');
+    expect(sw).toContain('./observabilidade-ui.js');
     expect(sw).toContain('network-first');
   });
 

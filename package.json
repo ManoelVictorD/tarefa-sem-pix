@@ -6,6 +6,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
+    "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.66.0",
     "pngjs": "^7.0.0",
@@ -40,7 +41,9 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "typecheck": "tsc --noEmit",
-    "visual-check": "node scripts/visual-regression.mjs"
+    "visual-check": "node scripts/visual-regression.mjs",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs"
   },
   "type": "module",
   "version": "1.0.0"
