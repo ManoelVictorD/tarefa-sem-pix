@@ -26,104 +26,142 @@
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<header class="cabecalho-escada">
-  <div class="cabecalho-interno">
-    <div class="cabecalho-linha">
-      <p class="cabecalho-kicker">Escada do golpe · tarefa e falso emprego</p>
-      <p class="cabecalho-alerta" aria-hidden="true">TRABALHO NÃO COBRA PIX</p>
+<header class="topo-escada">
+  <div class="topo-grade">
+    <div class="topo-texto">
+      <p class="topo-kicker">Escada do golpe · tarefa e falso emprego</p>
+      <h1>Tarefa<br><span>Sem Pix</span></h1>
+      <p class="topo-sub">Você ganhou <strong>uns reais</strong> curtindo, avaliando ou assistindo, e agora pedem um <strong>Pix maior</strong> para liberar a próxima tarefa ou o saque? A Febraban descreve esse roteiro: é a escada do golpe da tarefa. Confira aqui, sinal por sinal, antes de pagar qualquer valor.</p>
+      <p class="topo-alerta">Trabalho não cobra Pix</p>
     </div>
-    <h1>Tarefa Sem Pix</h1>
-    <p class="cabecalho-sub">Você ganhou <strong>uns reais</strong> curtindo, avaliando ou assistindo, e agora pedem um <strong>Pix maior</strong> para liberar a próxima tarefa ou o saque? A Febraban descreve esse roteiro: é a escada do golpe da tarefa. Confira aqui, sinal por sinal, antes de pagar qualquer valor.</p>
-    <div class="escada-degraus escada-cabecalho" aria-hidden="true">R$ 30 DE ISCA · PIX DE R$ 300 · PIX MAIOR · SAQUE QUE NUNCA VEM</div>
-    <nav aria-label="Navegação principal">
-      <a href="#conferir">Conferir</a>
-      <a href="#salvos">Salvos</a>
-      <a href="#fontes">Fontes</a>
-    </nav>
+    <ol class="escada-golpe" aria-label="Como a escada do golpe sobe: ganho pequeno de isca, Pix para liberar, Pix maior ainda e saque que nunca vem">
+      <li class="degrau-golpe"><strong>R$ 30</strong><span>ganho de isca</span></li>
+      <li class="degrau-golpe"><strong>Pix de R$ 300</strong><span>para liberar a tarefa</span></li>
+      <li class="degrau-golpe"><strong>Pix maior ainda</strong><span>para liberar o saque</span></li>
+      <li class="degrau-golpe degrau-topo"><strong>Saque que nunca vem</strong><span>o topo da escada</span></li>
+    </ol>
   </div>
 </header>
 
+<div class="layout-escada">
+  <aside class="trilho">
+    <nav aria-label="Navegação principal">
+      <a class="trilho-degrau" href="#conferir"><strong>Subir conferindo</strong><span>responda degrau a degrau</span></a>
+      <a class="trilho-degrau" href="#salvos"><strong>Patamar dos salvos</strong><span>neste aparelho</span></a>
+      <a class="trilho-degrau" href="#fontes"><strong>Base das fontes</strong><span>de onde vem cada sinal</span></a>
+    </nav>
+    <p class="trilho-nota">Você sobe respondendo o que a proposta mostrou. O veredito mostra em que degrau descer.</p>
+  </aside>
 <main id="conteudo">
-  <section id="conferir" aria-labelledby="titulo-conferir">
-    <h2 id="titulo-conferir" class="titulo-secao"><span class="campo-num">Degrau 01</span> O que a proposta mostrou</h2>
+  <section id="conferir" class="subida" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao"><span class="campo-num">A subida</span> O que a proposta mostrou, degrau a degrau</h2>
     <form id="form-conferencia" novalidate>
-      <div class="campo">
-        <label for="site">Endereço do site ou da plataforma (se houver)</label>
-        <input id="site" name="site" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="ex.: empresa.com.br">
-        <p class="ajuda">Cole ou digite o endereço que você viu. Ele é analisado só aqui, no seu aparelho: esta página nunca acessa o endereço conferido. Pode deixar em branco se não houver site.</p>
+      <div class="degrau-form pos-0">
+        <span class="espelho" aria-hidden="true"><strong>01</strong><small>o endereço</small></span>
+        <div class="campo">
+          <label for="site">Endereço do site ou da plataforma (se houver)</label>
+          <input id="site" name="site" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="ex.: empresa.com.br">
+          <p class="ajuda">Cole ou digite o endereço que você viu. Ele é analisado só aqui, no seu aparelho: esta página nunca acessa o endereço conferido. Pode deixar em branco se não houver site.</p>
+        </div>
       </div>
 
-      <fieldset class="campo-opcoes">
-        <legend>Como essa proposta chegou até você?</legend>
-        <label class="opcao"><input type="radio" name="canal" value="mensagem-desconhecido"> Mensagem de número ou perfil desconhecido</label>
-        <label class="opcao"><input type="radio" name="canal" value="anuncio"> Anúncio em rede social ou busca</label>
-        <label class="opcao"><input type="radio" name="canal" value="grupo"> Grupo de WhatsApp ou Telegram de tarefas</label>
-        <label class="opcao"><input type="radio" name="canal" value="eu-procurei"> Eu procurei a empresa ou a vaga no canal oficial</label>
-        <label class="opcao"><input type="radio" name="canal" value="nao-sei"> Não sei / não lembro</label>
-      </fieldset>
-
-      <fieldset class="campo-opcoes">
-        <legend>O que prometeram de ganho ou salário?</legend>
-        <label class="opcao"><input type="radio" name="promessa" value="ganho-facil"> Ganhar bem curtindo, avaliando ou assistindo</label>
-        <label class="opcao"><input type="radio" name="promessa" value="salario-alto"> Salário muito alto sem experiência nem seleção</label>
-        <label class="opcao"><input type="radio" name="promessa" value="compativel"> Valor compatível com o trabalho e com seleção normal</label>
-        <label class="opcao"><input type="radio" name="promessa" value="nao-sei"> Não sei / não reparei</label>
-      </fieldset>
-
-      <fieldset class="campo-opcoes">
-        <legend>Pediram algum Pix ou pagamento?</legend>
-        <label class="opcao"><input type="radio" name="pedido" value="pix-liberar"> Pix para liberar tarefa, nível ou saque</label>
-        <label class="opcao"><input type="radio" name="pedido" value="pix-taxa"> Pix de taxa de treinamento, uniforme, exame ou material</label>
-        <label class="opcao"><input type="radio" name="pedido" value="pix-empresa"> Pix para empresa que não conheço</label>
-        <label class="opcao"><input type="radio" name="pedido" value="nenhum"> Nunca pediram pagamento nenhum</label>
-        <label class="opcao"><input type="radio" name="pedido" value="ainda-nao"> Ainda não pediram, mas a conversa continua</label>
-      </fieldset>
-
-      <fieldset class="campo-opcoes">
-        <legend>Quem aparece como beneficiário do Pix?</legend>
-        <label class="opcao"><input type="radio" name="beneficiario" value="pessoa-fisica"> Pessoa física</label>
-        <label class="opcao"><input type="radio" name="beneficiario" value="empresa-desconhecida"> Empresa que não conheço</label>
-        <label class="opcao"><input type="radio" name="beneficiario" value="nao-houve"> Não houve pagamento nem pedido</label>
-        <label class="opcao"><input type="radio" name="beneficiario" value="nao-conferi"> Não conferi o beneficiário</label>
-      </fieldset>
-
-      <fieldset class="campo-opcoes">
-        <legend>E a escada do ganho?</legend>
-        <label class="opcao"><input type="radio" name="escada" value="ganho-depois-pix"> Recebi uns reais e depois pediram Pix maior</label>
-        <label class="opcao"><input type="radio" name="escada" value="saldo-travado"> Saldo aparece, mas o saque exige novo depósito</label>
-        <label class="opcao"><input type="radio" name="escada" value="sem-escada"> Nada disso: sem ganho isca e sem saldo travado</label>
-        <label class="opcao"><input type="radio" name="escada" value="nao-sei"> Não sei / não reparei</label>
-      </fieldset>
-
-      <div class="campo">
-        <label for="valor">Valor que pedem agora (R$, se já apareceu)</label>
-        <input id="valor" name="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 300">
-        <p class="ajuda">Na escada do golpe, cada degrau pede um valor maior que o anterior. Pode deixar em branco se nenhum valor apareceu.</p>
+      <div class="degrau-form pos-1">
+        <span class="espelho" aria-hidden="true"><strong>02</strong><small>a chegada</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>Como essa proposta chegou até você?</legend>
+          <label class="opcao"><input type="radio" name="canal" value="mensagem-desconhecido"> Mensagem de número ou perfil desconhecido</label>
+          <label class="opcao"><input type="radio" name="canal" value="anuncio"> Anúncio em rede social ou busca</label>
+          <label class="opcao"><input type="radio" name="canal" value="grupo"> Grupo de WhatsApp ou Telegram de tarefas</label>
+          <label class="opcao"><input type="radio" name="canal" value="eu-procurei"> Eu procurei a empresa ou a vaga no canal oficial</label>
+          <label class="opcao"><input type="radio" name="canal" value="nao-sei"> Não sei / não lembro</label>
+        </fieldset>
       </div>
 
-      <fieldset class="campo-opcoes">
-        <legend>Marque o que também aconteceu</legend>
-        <label class="opcao"><input type="checkbox" id="usa-nome-real" name="usaNomeReal"> Usa nome e logo de empresa conhecida</label>
-        <label class="opcao"><input type="checkbox" id="pede-dados" name="pedeDados"> Pede senha, código, foto de documento ou acesso remoto</label>
-        <label class="opcao"><input type="checkbox" id="promete-saque" name="prometeSaque"> Promete saque muito maior depois do depósito</label>
-        <label class="opcao"><input type="checkbox" id="grupo-pressao" name="grupoPressao"> Grupo com prints de ganho e gente apressando você</label>
-      </fieldset>
+      <div class="degrau-form pos-2">
+        <span class="espelho" aria-hidden="true"><strong>03</strong><small>a promessa</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>O que prometeram de ganho ou salário?</legend>
+          <label class="opcao"><input type="radio" name="promessa" value="ganho-facil"> Ganhar bem curtindo, avaliando ou assistindo</label>
+          <label class="opcao"><input type="radio" name="promessa" value="salario-alto"> Salário muito alto sem experiência nem seleção</label>
+          <label class="opcao"><input type="radio" name="promessa" value="compativel"> Valor compatível com o trabalho e com seleção normal</label>
+          <label class="opcao"><input type="radio" name="promessa" value="nao-sei"> Não sei / não reparei</label>
+        </fieldset>
+      </div>
 
-      <fieldset class="campo-opcoes">
-        <legend>Você já pagou alguma coisa?</legend>
-        <label class="opcao"><input type="radio" name="jaPagou" value="nao"> Ainda não paguei</label>
-        <label class="opcao"><input type="radio" name="jaPagou" value="sim"> Já paguei</label>
-      </fieldset>
+      <div class="degrau-form pos-3">
+        <span class="espelho" aria-hidden="true"><strong>04</strong><small>o pedido</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>Pediram algum Pix ou pagamento?</legend>
+          <label class="opcao"><input type="radio" name="pedido" value="pix-liberar"> Pix para liberar tarefa, nível ou saque</label>
+          <label class="opcao"><input type="radio" name="pedido" value="pix-taxa"> Pix de taxa de treinamento, uniforme, exame ou material</label>
+          <label class="opcao"><input type="radio" name="pedido" value="pix-empresa"> Pix para empresa que não conheço</label>
+          <label class="opcao"><input type="radio" name="pedido" value="nenhum"> Nunca pediram pagamento nenhum</label>
+          <label class="opcao"><input type="radio" name="pedido" value="ainda-nao"> Ainda não pediram, mas a conversa continua</label>
+        </fieldset>
+      </div>
 
-      <p id="erro-form" class="erro" role="alert" hidden></p>
-      <button type="submit" class="botao-degrau">Conferir a escada</button>
-      <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo de golpe</button>
+      <div class="degrau-form pos-4">
+        <span class="espelho" aria-hidden="true"><strong>05</strong><small>o beneficiário</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>Quem aparece como beneficiário do Pix?</legend>
+          <label class="opcao"><input type="radio" name="beneficiario" value="pessoa-fisica"> Pessoa física</label>
+          <label class="opcao"><input type="radio" name="beneficiario" value="empresa-desconhecida"> Empresa que não conheço</label>
+          <label class="opcao"><input type="radio" name="beneficiario" value="nao-houve"> Não houve pagamento nem pedido</label>
+          <label class="opcao"><input type="radio" name="beneficiario" value="nao-conferi"> Não conferi o beneficiário</label>
+        </fieldset>
+      </div>
+
+      <div class="degrau-form pos-5 degrau-pico">
+        <span class="espelho" aria-hidden="true"><strong>06</strong><small>a escada do ganho</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>E a escada do ganho?</legend>
+          <label class="opcao"><input type="radio" name="escada" value="ganho-depois-pix"> Recebi uns reais e depois pediram Pix maior</label>
+          <label class="opcao"><input type="radio" name="escada" value="saldo-travado"> Saldo aparece, mas o saque exige novo depósito</label>
+          <label class="opcao"><input type="radio" name="escada" value="sem-escada"> Nada disso: sem ganho isca e sem saldo travado</label>
+          <label class="opcao"><input type="radio" name="escada" value="nao-sei"> Não sei / não reparei</label>
+        </fieldset>
+      </div>
+
+      <div class="degrau-form pos-4">
+        <span class="espelho" aria-hidden="true"><strong>07</strong><small>o valor</small></span>
+        <div class="campo">
+          <label for="valor">Valor que pedem agora (R$, se já apareceu)</label>
+          <input id="valor" name="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 300">
+          <p class="ajuda">Na escada do golpe, cada degrau pede um valor maior que o anterior. Pode deixar em branco se nenhum valor apareceu.</p>
+        </div>
+      </div>
+
+      <div class="degrau-form pos-3">
+        <span class="espelho" aria-hidden="true"><strong>08</strong><small>os sinais</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>Marque o que também aconteceu</legend>
+          <label class="opcao"><input type="checkbox" id="usa-nome-real" name="usaNomeReal"> Usa nome e logo de empresa conhecida</label>
+          <label class="opcao"><input type="checkbox" id="pede-dados" name="pedeDados"> Pede senha, código, foto de documento ou acesso remoto</label>
+          <label class="opcao"><input type="checkbox" id="promete-saque" name="prometeSaque"> Promete saque muito maior depois do depósito</label>
+          <label class="opcao"><input type="checkbox" id="grupo-pressao" name="grupoPressao"> Grupo com prints de ganho e gente apressando você</label>
+        </fieldset>
+      </div>
+
+      <div class="degrau-form pos-2">
+        <span class="espelho" aria-hidden="true"><strong>09</strong><small>já pagou</small></span>
+        <fieldset class="campo-opcoes">
+          <legend>Você já pagou alguma coisa?</legend>
+          <label class="opcao"><input type="radio" name="jaPagou" value="nao"> Ainda não paguei</label>
+          <label class="opcao"><input type="radio" name="jaPagou" value="sim"> Já paguei</label>
+        </fieldset>
+      </div>
+
+      <div class="saida-form">
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao-degrau">Conferir a escada</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo de golpe</button>
+      </div>
     </form>
     <div id="resultado" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-degrau" aria-hidden="true"></div><p>Carregando o degrau do veredito…</p></div></div>
   </section>
 
-  <section id="salvos" aria-labelledby="titulo-salvos">
-    <h2 id="titulo-salvos" class="titulo-secao"><span class="campo-num">Degrau 02</span> Conferências salvas neste aparelho</h2>
+  <section id="salvos" class="patamar-salvos" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao"><span class="campo-num">Patamar</span> Conferências salvas neste aparelho</h2>
     <p class="ajuda">Salvas só aqui, no seu navegador. Nada é enviado para servidor nenhum.</p>
     <div id="lista-salvos"></div>
     <div class="acoes-salvos">
@@ -134,8 +172,8 @@
     <p id="erro-salvos" class="erro" role="alert" hidden></p>
   </section>
 
-  <section id="fontes" aria-labelledby="titulo-fontes">
-    <h2 id="titulo-fontes" class="titulo-secao"><span class="campo-num">Degrau 03</span> De onde vem cada sinal</h2>
+  <section id="fontes" class="patamar-fontes" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao"><span class="campo-num">A base</span> De onde vem cada sinal</h2>
     <ul class="fontes">
       <li><strong>Golpe da tarefa:</strong> Febraban, alerta conferido em 13/12/2026: a vítima recebe uns reais no começo e depois é convencida a fazer Pix cada vez maiores para liberar tarefas ou o saque.</li>
       <li><strong>Falso emprego:</strong> Febraban / Agência Brasil, alerta de mai/2026 conferido em 13/12/2026: trabalho de verdade nunca pede pagamento antes; taxa de treinamento, uniforme, exame ou material cobrada do candidato é golpe.</li>
@@ -147,6 +185,7 @@
     <p class="aviso-educativo">Ferramenta educativa e gratuita, sem vínculo com empresa ou plataforma de tarefas. Ela não consulta vaga de verdade, não coleta dados, nunca pede senha, CPF ou cartão e nunca acessa o endereço que você digitou. Antes de pagar qualquer valor, lembre: trabalho de verdade nunca pede Pix antes de pagar você. Regras conferidas em 20/12/2026.</p>
   </section>
 </main>
+</div>
 
 <footer class="rodape">
   <p>Tarefa Sem Pix: confira antes de pagar. Ganho pequeno de isca, Pix cada vez maior e saldo travado são a escada do golpe. Tudo o que você digita fica no seu aparelho.</p>

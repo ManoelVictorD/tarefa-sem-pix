@@ -107,3 +107,26 @@ describe('regressão: nascimento 19/12/2026', () => {
     expect(gitleaks).toContain('useDefault = true');
   });
 });
+
+describe('regressão AUD-01 20/12/2026: composição em escada, sem esqueleto de formulário em cartão', () => {
+  it('topo desenha a escada do golpe em degraus e a navegação é um trilho de degraus', () => {
+    const html = ler('index.html');
+    expect(html).toContain('class="topo-escada"');
+    expect(html.match(/class="degrau-golpe/g)).toHaveLength(4);
+    expect(html.match(/class="trilho-degrau"/g)).toHaveLength(3);
+    expect(html).not.toContain('cabecalho-interno');
+  });
+
+  it('cada pergunta é um degrau que sobe até o pico e desce para a saída', () => {
+    const html = ler('index.html');
+    const posicoes = [...html.matchAll(/degrau-form pos-(\d)/g)].map((m) => Number(m[1]));
+    expect(posicoes).toEqual([0, 1, 2, 3, 4, 5, 4, 3, 2]);
+    expect(html).toContain('degrau-pico');
+    expect(html).toContain('class="patamar-salvos"');
+    expect(html).toContain('class="patamar-fontes"');
+    const css = ler('src/styles.css');
+    expect(css).toContain('.trilho-degrau:nth-child(3)');
+    expect(css).toContain('.degrau-form.pos-5');
+    expect(css).not.toContain('.cabecalho-interno');
+  });
+});

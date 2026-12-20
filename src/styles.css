@@ -1,8 +1,10 @@
-/* styles.css - identidade Tarefa Sem Pix: a escada do golpe desenhada
-   em degraus. Fundo lavanda, tinta ameixa escura, coral de alerta,
-   verde de saída segura e degraus ascendentes como motivo visual.
-   Tokens versionados (docs/DESIGN.md); nenhum hex mágico fora de
-   :root. */
+/* styles.css - identidade Tarefa Sem Pix: a escada do golpe como
+   estrutura da página, não como enfeite. O topo escuro desenha a
+   escada em degraus reais (isca, Pix, Pix maior, saque que nunca
+   vem), a navegação é um trilho de degraus, cada pergunta do
+   formulário é um degrau que sobe até o pico da escada do ganho e
+   desce para a saída, e salvos/fontes são patamares. Tokens
+   versionados (docs/DESIGN.md); nenhum hex mágico fora de :root. */
 
 /* Fonte embutida (Liberation Sans, licença SIL OFL): render igual em
    qualquer máquina, sem a regressão visual comparar a fonte do
@@ -26,6 +28,7 @@
   --tinta: #241433;
   --tinta-suave: #55406e;
   --coral: #d94f1e;
+  --coral-claro: #ffc4ad;
   --ameixa: #5b2a86;
   --ameixa-fundo: #ece1f7;
   --pare: #a61c12;
@@ -51,104 +54,122 @@
 
 body {
   margin: 0;
-  background:
-    repeating-linear-gradient(0deg, rgba(91, 42, 134, 0.05) 0 2px, transparent 2px 5px),
-    var(--papel);
+  background: var(--papel);
   color: var(--tinta);
   font-family: var(--fonte-corpo);
   font-size: 16px;
   line-height: 1.55;
 }
 
-/* Cabeçalho como o topo da escada: cartão branco sobre lavanda,
-   faixa coral à esquerda e os degraus do golpe desenhados. */
-.cabecalho-escada {
-  max-width: 920px;
-  margin: var(--esp-3) auto 0;
-  padding: 0 var(--esp-2);
+/* Topo em largura total: texto à esquerda, a escada do golpe
+   desenhada em degraus ascendentes à direita. */
+.topo-escada { background: var(--tinta); color: var(--papel); }
+.topo-grade {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--esp-4) var(--esp-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--esp-4);
+  align-items: end;
 }
-.cabecalho-interno {
-  background: var(--papel-cartao);
-  border: 1px solid var(--borda);
-  border-left: 10px solid var(--coral);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  padding: var(--esp-3);
-}
-.cabecalho-linha {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--esp-2);
-  flex-wrap: wrap;
-  border-bottom: 2px solid var(--tinta);
-  padding-bottom: var(--esp-1);
-}
-.cabecalho-kicker {
+.topo-kicker {
   margin: 0;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--ameixa);
+  color: var(--coral-claro);
 }
-.cabecalho-alerta {
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.78rem;
-  font-weight: 900;
-  color: var(--pare);
-  border: 2px solid var(--pare);
-  padding: 0.1rem 0.5rem;
-
-}
-.cabecalho-escada h1 {
-  margin: 0.4rem 0 0.2rem;
+.topo-escada h1 {
+  margin: var(--esp-1) 0 var(--esp-2);
   font-family: var(--fonte-titulo);
-  font-size: clamp(2rem, 6vw, 3.1rem);
-  line-height: 1.05;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 0.98;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  color: var(--tinta);
 }
-.cabecalho-sub { margin: 0 0 var(--esp-2); max-width: 66ch; }
-.cabecalho-escada nav { display: flex; gap: var(--esp-2); flex-wrap: wrap; }
-.cabecalho-escada nav a {
-  color: var(--ameixa);
-  font-weight: 700;
+.topo-escada h1 span { color: var(--coral-claro); }
+.topo-sub { margin: 0 0 var(--esp-3); max-width: 54ch; }
+.topo-alerta {
+  display: inline-block;
+  margin: 0;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.85rem;
-  padding: 0.6rem 0.2rem;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--coral-claro);
+  border: 2px solid var(--coral-claro);
+  padding: 0.35rem 0.7rem;
 }
 
-/* Degraus decorativos da escada: blocos ascendentes em ameixa e
-   coral. Puramente visual (aria-hidden no HTML); não codifica dado. */
-.escada-degraus {
-  margin: var(--esp-2) 0;
-  padding-top: 58px;
-  background:
-    linear-gradient(var(--coral), var(--coral)) 210px 0 / 52px 10px no-repeat,
-    linear-gradient(var(--ameixa), var(--ameixa)) 158px 10px / 52px 10px no-repeat,
-    linear-gradient(var(--coral), var(--coral)) 106px 20px / 52px 10px no-repeat,
-    linear-gradient(var(--ameixa), var(--ameixa)) 54px 30px / 52px 10px no-repeat,
-    linear-gradient(var(--coral), var(--coral)) 2px 40px / 52px 10px no-repeat;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+/* A escada em si: cada degrau deslocado para a direita e para cima,
+   com o piso grosso do degrau na cor do alerta crescente. */
+.escada-golpe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.45rem;
+}
+.degrau-golpe {
+  background: var(--papel-cartao);
   color: var(--tinta);
-  min-height: 80px;
+  border-top: 10px solid var(--ameixa);
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  box-shadow: var(--sombra);
 }
+.degrau-golpe:nth-child(1) { margin-right: 42%; }
+.degrau-golpe:nth-child(2) { margin-left: 14%; margin-right: 28%; border-top-color: var(--coral); }
+.degrau-golpe:nth-child(3) { margin-left: 28%; margin-right: 14%; border-top-color: var(--coral); }
+.degrau-golpe:nth-child(4) { margin-left: 42%; }
+.degrau-golpe strong { font-size: 1.12rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.degrau-golpe span { color: var(--tinta-suave); font-size: 0.92rem; }
+.degrau-topo { background: var(--pare-fundo); border-top-color: var(--pare); }
+.degrau-topo strong { color: var(--pare); }
 
-main { max-width: 920px; margin: 0 auto; padding: var(--esp-3) var(--esp-2) var(--esp-4); }
-section { margin-bottom: var(--esp-4); }
+/* Corpo: trilho de navegação em degraus + coluna principal. */
+.layout-escada {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--esp-4) var(--esp-3);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--esp-4);
+  align-items: start;
+}
+.trilho { position: sticky; top: var(--esp-3); }
+.trilho nav { display: flex; flex-direction: column; gap: 0.45rem; }
+.trilho-degrau {
+  display: block;
+  background: var(--papel-cartao);
+  color: var(--tinta);
+  text-decoration: none;
+  border-top: 8px solid var(--ameixa);
+  padding: 0.6rem 0.8rem;
+  min-height: 56px;
+  box-shadow: var(--sombra);
+}
+.trilho-degrau:nth-child(2) { margin-left: 1.6rem; border-top-color: var(--confere); }
+.trilho-degrau:nth-child(3) { margin-left: 3.2rem; border-top-color: var(--coral); }
+.trilho-degrau strong { display: block; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.92rem; }
+.trilho-degrau span { color: var(--tinta-suave); font-size: 0.88rem; }
+.trilho-degrau:hover { background: var(--ameixa-fundo); }
+.trilho-nota { color: var(--tinta-suave); font-size: 0.92rem; margin: var(--esp-2) 0 0; }
+
+main { min-width: 0; }
+section { margin-bottom: var(--esp-4); scroll-margin-top: var(--esp-3); }
 
 .titulo-secao {
   font-family: var(--fonte-titulo);
-  font-size: 1.45rem;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  line-height: 1.15;
   color: var(--tinta);
-  border-bottom: 3px solid var(--coral);
-  padding-bottom: var(--esp-1);
+  margin: 0 0 var(--esp-3);
   display: flex;
   gap: var(--esp-2);
   align-items: baseline;
@@ -156,33 +177,60 @@ section { margin-bottom: var(--esp-4); }
 }
 .campo-num {
   background: var(--ameixa);
-  color: #ffffff;
+  color: var(--papel-cartao);
   font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--raio);
+  letter-spacing: 0.12em;
+  padding: 0.3rem 0.65rem;
   white-space: nowrap;
 }
 
-form, .resultado, .estado-vazio, .estado-erro, .estado-carregando {
+/* O formulário não é um cartão: é a subida. Cada pergunta é um
+   degrau com espelho numerado à esquerda e piso grosso no topo; os
+   degraus avançam para a direita até o pico (a escada do ganho) e
+   voltam, descendo para a saída. */
+form { display: flex; flex-direction: column; gap: 0.7rem; }
+.degrau-form {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
   background: var(--papel-cartao);
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-top: 10px solid var(--ameixa);
   box-shadow: var(--sombra);
-  padding: var(--esp-3);
 }
+.degrau-form.pos-1 { margin-left: 1.4rem; }
+.degrau-form.pos-2 { margin-left: 2.8rem; }
+.degrau-form.pos-3 { margin-left: 4.2rem; }
+.degrau-form.pos-4 { margin-left: 5.6rem; }
+.degrau-form.pos-5 { margin-left: 7rem; }
+.degrau-pico { border-top-color: var(--coral); }
+.espelho {
+  background: var(--ameixa);
+  color: var(--papel-cartao);
+  padding: var(--esp-2) 0.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.degrau-pico .espelho { background: var(--pare); }
+.espelho strong { font-size: 1.5rem; line-height: 1; }
+.espelho small { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.02em; }
 
-.campo { margin-bottom: var(--esp-3); }
+.campo, fieldset.campo-opcoes { margin: 0; padding: var(--esp-2) var(--esp-3) var(--esp-3); min-width: 0; }
+fieldset.campo-opcoes { border: none; }
 .campo > label, legend {
   display: block;
   font-weight: 700;
   color: var(--ameixa);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   margin-bottom: var(--esp-1);
+  padding: 0;
 }
+legend { float: left; width: 100%; }
+legend + * { clear: both; }
 .campo input[type="text"] {
   width: 100%;
   min-height: 48px;
@@ -197,12 +245,6 @@ form, .resultado, .estado-vazio, .estado-erro, .estado-carregando {
 .campo input[type="text"]:focus { border-bottom: 2px solid var(--ameixa); }
 .ajuda { color: var(--tinta-suave); font-size: 0.92rem; margin: var(--esp-1) 0 0; }
 
-fieldset.campo-opcoes {
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  margin: 0 0 var(--esp-3);
-  padding: var(--esp-2);
-}
 .opcao {
   display: flex;
   gap: 0.6rem;
@@ -215,20 +257,22 @@ fieldset.campo-opcoes {
 .opcao:hover { background: var(--ameixa-fundo); }
 .opcao input { width: 20px; height: 20px; margin-top: 0.15rem; accent-color: var(--ameixa); flex: 0 0 auto; }
 
+.saida-form { display: flex; gap: var(--esp-2); flex-wrap: wrap; align-items: center; margin-top: var(--esp-2); }
+.saida-form .erro { flex-basis: 100%; margin: 0; }
 button { font: inherit; cursor: pointer; }
 .botao-degrau {
-  background: var(--ameixa);
-  color: #ffffff;
-  border: 2px solid var(--ameixa);
-  border-radius: var(--raio);
+  background: var(--confere);
+  color: var(--papel-cartao);
+  border: 2px solid var(--confere);
+  border-top: 8px solid var(--tinta);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 0.9rem 1.6rem;
-  min-height: 52px;
-  margin-right: var(--esp-2);
+  padding: 0.9rem 1.8rem;
+  min-height: 60px;
+  flex: 1 1 260px;
 }
-.botao-degrau:hover { background: var(--confere); outline-color: var(--confere); }
+.botao-degrau:hover { background: var(--ameixa); border-color: var(--ameixa); border-top-color: var(--tinta); }
 .botao-degrau:active { transform: translateY(1px); }
 .botao-secundario {
   background: var(--papel-cartao);
@@ -250,12 +294,18 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .rotulo-arquivo { cursor: pointer; }
 
-/* O degrau do veredito: bloco largo com faixa lateral grossa. */
-.resultado { margin-top: var(--esp-3); }
+/* Veredito: o patamar do topo, largo, com a descida desenhada. */
+.resultado, .estado-vazio, .estado-erro, .estado-carregando {
+  background: var(--papel-cartao);
+  border: 1px solid var(--borda);
+  border-top: 10px solid var(--ameixa);
+  box-shadow: var(--sombra);
+  padding: var(--esp-3);
+  margin-top: var(--esp-3);
+}
 .degrau-veredito {
   border: 2px solid currentColor;
-  border-left: 12px solid currentColor;
-  border-radius: var(--raio);
+  border-top: 12px solid currentColor;
   padding: var(--esp-2) var(--esp-3);
   margin-bottom: var(--esp-3);
 }
@@ -272,12 +322,29 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .veredito-titulo {
   margin: 0.2rem 0;
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 .veredito-detalhe { margin: 0; color: var(--tinta); }
+
+/* Degraus decorativos da descida no veredito (aria-hidden no HTML). */
+.escada-degraus {
+  margin: var(--esp-2) 0 0;
+  padding-top: 58px;
+  background:
+    linear-gradient(var(--coral), var(--coral)) 2px 0 / 52px 10px no-repeat,
+    linear-gradient(var(--ameixa), var(--ameixa)) 54px 10px / 52px 10px no-repeat,
+    linear-gradient(var(--coral), var(--coral)) 106px 20px / 52px 10px no-repeat,
+    linear-gradient(var(--ameixa), var(--ameixa)) 158px 30px / 52px 10px no-repeat,
+    linear-gradient(var(--confere), var(--confere)) 210px 40px / 52px 10px no-repeat;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--tinta);
+  min-height: 80px;
+}
 
 .subtitulo {
   font-family: var(--fonte-titulo);
@@ -288,17 +355,22 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   margin: var(--esp-3) 0 var(--esp-2);
 }
 
-.sinais { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
+/* Sinais descendo: cada um um degrau mais para a direita. */
+.sinais { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
 .sinal {
   border: 1px solid var(--borda);
-  border-left: 6px solid var(--linha-form);
-  border-radius: var(--raio);
+  border-top: 8px solid var(--linha-form);
   padding: var(--esp-2);
-  background: #ffffff;
+  background: var(--papel-cartao);
 }
-.sinal-grave { border-left-color: var(--pare); }
-.sinal-atencao { border-left-color: var(--atencao); }
-.sinal-ok { border-left-color: var(--confere); }
+.sinal:nth-child(2) { margin-left: 1.2rem; }
+.sinal:nth-child(3) { margin-left: 2.4rem; }
+.sinal:nth-child(4) { margin-left: 3.6rem; }
+.sinal:nth-child(5) { margin-left: 4.8rem; }
+.sinal:nth-child(6) { margin-left: 6rem; }
+.sinal-grave { border-top-color: var(--pare); }
+.sinal-atencao { border-top-color: var(--atencao); }
+.sinal-ok { border-top-color: var(--confere); }
 .sinal-cabeca { margin: 0 0 var(--esp-1); display: flex; gap: var(--esp-1); align-items: center; flex-wrap: wrap; }
 .sinal p { margin: 0 0 var(--esp-1); overflow-wrap: anywhere; }
 .selo {
@@ -309,7 +381,6 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   border: 2px solid currentColor;
   border-radius: 3px;
   padding: 0.1rem 0.45rem;
-
   white-space: nowrap;
 }
 .selo-grave { color: var(--pare); }
@@ -319,17 +390,23 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .ja-pagou {
   border: 2px solid var(--pare);
-  border-radius: var(--raio);
+  border-top: 10px solid var(--pare);
   padding: 0 var(--esp-2) var(--esp-2);
   margin-top: var(--esp-3);
   background: var(--pare-fundo);
 }
 .passos, .roteiro { margin: 0; padding-left: 1.4rem; display: grid; gap: var(--esp-2); }
 .passo p { margin: 0.2rem 0; }
-.alertas ul, .fontes { margin: 0; padding-left: 1.3rem; display: grid; gap: var(--esp-1); }
+.alertas ul { margin: 0; padding-left: 1.3rem; display: grid; gap: var(--esp-1); }
 
 .acoes-resultado, .acoes-salvos { display: flex; gap: var(--esp-2); flex-wrap: wrap; margin-top: var(--esp-3); }
 
+/* Patamar dos salvos: faixa própria, fora da subida. */
+.patamar-salvos {
+  background: var(--ameixa-fundo);
+  border-top: 10px solid var(--confere);
+  padding: var(--esp-3);
+}
 .salvos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
 .salvo {
   display: flex;
@@ -338,19 +415,42 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   flex-wrap: wrap;
   background: var(--papel-cartao);
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-top: 8px solid var(--confere);
   padding: var(--esp-2);
 }
 .salvo-texto { flex: 1 1 240px; overflow-wrap: anywhere; }
+.patamar-salvos .estado-vazio { margin-top: var(--esp-2); }
 
+/* Base das fontes: patamar escuro no pé da escada. */
+.patamar-fontes {
+  background: var(--tinta);
+  color: var(--papel);
+  border-top: 10px solid var(--coral);
+  padding: var(--esp-3);
+}
+.patamar-fontes .titulo-secao { color: var(--papel); }
+.patamar-fontes .campo-num { background: var(--coral-claro); color: var(--tinta); }
+.fontes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.fontes li {
+  border-left: 8px solid var(--ameixa);
+  background: rgba(239, 233, 251, 0.08);
+  padding: 0.6rem 0.9rem;
+}
+.fontes li:nth-child(2) { margin-left: 1.2rem; border-left-color: var(--coral); }
+.fontes li:nth-child(3) { margin-left: 2.4rem; }
+.fontes li:nth-child(4) { margin-left: 3.6rem; border-left-color: var(--coral); }
+.fontes li:nth-child(5) { margin-left: 4.8rem; }
+.fontes li:nth-child(6) { margin-left: 6rem; border-left-color: var(--coral); }
+.fontes strong { color: var(--coral-claro); }
 .aviso-educativo {
-  border-left: 6px solid var(--coral);
-  background: var(--ameixa-fundo);
+  border-left: 8px solid var(--coral);
+  background: var(--ameixa);
+  color: var(--papel);
   padding: var(--esp-2);
   margin-top: var(--esp-3);
 }
 .rodape {
-  background: var(--tinta);
+  background: var(--ameixa);
   color: var(--papel);
   padding: var(--esp-3) var(--esp-2);
   text-align: center;
@@ -368,8 +468,6 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   padding: 0.8rem 1.4rem;
   border-radius: var(--raio);
   box-shadow: var(--sombra);
-  /* Vazio e fora da tela: invisível de verdade, sem vazar em captura
-     de página inteira. */
   visibility: hidden;
   transition: transform 0.25s ease, visibility 0.25s;
   max-width: calc(100vw - 2rem);
@@ -379,30 +477,59 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .skeleton-degrau {
   height: 110px;
-  border-radius: var(--raio);
-  background: linear-gradient(100deg, var(--ameixa-fundo) 40%, #ffffff 50%, var(--ameixa-fundo) 60%);
+  background: linear-gradient(100deg, var(--ameixa-fundo) 40%, var(--papel-cartao) 50%, var(--ameixa-fundo) 60%);
   background-size: 200% 100%;
   animation: pulso 1.4s infinite;
   margin-bottom: var(--esp-2);
 }
 @keyframes pulso { from { background-position: 120% 0; } to { background-position: -80% 0; } }
 
+@media (max-width: 980px) {
+  .topo-grade { grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); }
+  .layout-escada { grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); }
+  .trilho { position: static; }
+  .trilho nav { flex-direction: row; flex-wrap: wrap; }
+  .trilho-degrau { flex: 1 1 180px; }
+  .trilho-degrau:nth-child(2) { margin-left: 0; margin-top: 0.7rem; }
+  .trilho-degrau:nth-child(3) { margin-left: 0; margin-top: 1.4rem; }
+  .degrau-form.pos-3 { margin-left: 2.4rem; }
+  .degrau-form.pos-4 { margin-left: 3.2rem; }
+  .degrau-form.pos-5 { margin-left: 4rem; }
+}
+
 @media (max-width: 640px) {
-  .cabecalho-interno { padding: var(--esp-2); }
-  form, .resultado { padding: var(--esp-2); }
-  .botao-degrau { width: 100%; margin: 0 0 var(--esp-2); }
+  .topo-grade, .layout-escada { padding: var(--esp-3) var(--esp-2); }
+  .degrau-golpe:nth-child(1) { margin-right: 30%; }
+  .degrau-golpe:nth-child(2) { margin-left: 10%; margin-right: 20%; }
+  .degrau-golpe:nth-child(3) { margin-left: 20%; margin-right: 10%; }
+  .degrau-golpe:nth-child(4) { margin-left: 30%; }
+  .degrau-form { grid-template-columns: 54px minmax(0, 1fr); }
+  .espelho small { display: none; }
+  .degrau-form.pos-1 { margin-left: 0.45rem; }
+  .degrau-form.pos-2 { margin-left: 0.9rem; }
+  .degrau-form.pos-3 { margin-left: 1.35rem; }
+  .degrau-form.pos-4 { margin-left: 1.8rem; }
+  .degrau-form.pos-5 { margin-left: 2.25rem; }
+  .campo, fieldset.campo-opcoes { padding: var(--esp-2); }
+  .resultado, .patamar-salvos, .patamar-fontes { padding: var(--esp-2); }
+  .sinal:nth-child(n), .fontes li:nth-child(n) { margin-left: 0; }
+  .sinal:nth-child(2), .fontes li:nth-child(2) { margin-left: 0.5rem; }
+  .sinal:nth-child(3), .fontes li:nth-child(3) { margin-left: 1rem; }
+  .sinal:nth-child(4), .fontes li:nth-child(4) { margin-left: 1.5rem; }
+  .sinal:nth-child(5), .fontes li:nth-child(5) { margin-left: 2rem; }
+  .sinal:nth-child(6), .fontes li:nth-child(6) { margin-left: 2.5rem; }
+  .botao-degrau { flex-basis: 100%; }
   .acoes-resultado .botao-secundario, .acoes-salvos .botao-secundario { flex: 1 1 auto; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton-degrau { animation: none; }
   #toast { transition: none; }
-  .selo { transform: none; }
 }
 
 @media print {
-  .cabecalho-escada nav, #salvos, .acoes-resultado, .botao-degrau,
-  #botao-exemplo, #toast { display: none; }
-  body { background: #ffffff; }
-  form, .resultado { box-shadow: none; }
+  .trilho, #salvos, .acoes-resultado, .saida-form, #toast { display: none; }
+  body { background: var(--papel-cartao); }
+  .layout-escada { grid-template-columns: minmax(0, 1fr); }
+  .resultado { box-shadow: none; }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Correção AUD-01 - 2026-12-20
+
+- Composição redesenhada a partir da metáfora da escada do golpe: topo escuro em largura total com os quatro degraus da escada, navegação em trilho de degraus, cada pergunta como degrau que sobe até o pico e desce para a saída, salvos como patamar e fontes como base escura. Produto, regras e conteúdo intactos; regressão nomeada em `tests/static.test.js` e baselines visuais refeitas após olhar os screenshots nos 3 tamanhos.
+
 ## 1.0.0 - 2026-12-20
 
 Nascimento completo (lote GitHub 20/12/2026, aprovado em 19/12/2026):
