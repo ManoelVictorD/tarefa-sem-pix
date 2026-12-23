@@ -533,3 +533,25 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   .layout-escada { grid-template-columns: minmax(0, 1fr); }
   .resultado { box-shadow: none; }
 }
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, foco e selecao
+   nunca dependem so da paleta propria. Cores do sistema, borda
+   e peso de fonte distinguem cada estado real da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, .opcao, .botao-degrau, .botao-secundario { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea, .campo-num, .campo, .campo-opcoes { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  .resultado, .degrau-veredito, .veredito-titulo, .veredito-detalhe, .selo, .selo-grave, .selo-atencao, .selo-ok, .acoes-resultado { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .topo-alerta, .escada-golpe, .degrau-golpe, .erro, .estado-erro, .sinal-grave, .selo-grave, .alertas { border: 2px solid Highlight; font-weight: bold; }
+  .sinal-atencao, .selo-atencao, .aviso-educativo { border: 2px dashed CanvasText; }
+  .degrau-confere, .sinal-ok, .selo-ok { border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
