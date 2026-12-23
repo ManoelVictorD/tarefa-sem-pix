@@ -131,3 +131,5 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem serviço próprio em rede e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo de ML ou IA e sem conjunto de dados publicado; regras determinísticas com fonte, data e validade vigiadas por frescor. Veredito determinístico auditável dispensa cartão de modelo, e a avaliação humana amostral vale para mudança de regra, registrada no cartão de dados quando houver conjunto.
+
+- ESP-20 Observabilidade e incidente, 2026-12-23: PASSA com runbook centrado no veredito da escada do golpe e no cache do PWA offline; substitui o texto reprovado por semelhança com molde compartilhado.

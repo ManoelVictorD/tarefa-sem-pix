@@ -1,60 +1,63 @@
-# Runbook de operação: Tarefa Sem Pix
+# Tarefa Sem Pix: operação de uma verificação que roda no aparelho
 
-Superfície operada: site estático e PWA local, sem servidor próprio. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+A pessoa que chega aqui ganhou uns reais curtindo ou avaliando e
+agora ouviu que precisa pagar um Pix maior para liberar a próxima
+tarefa. Ela está a um toque de cair na escada do golpe. A verificação
+é guiada, local e offline: nada do que ela conta sai do aparelho.
+Operar este site é garantir que o veredito continue certo, rápido e
+disponível mesmo com rede ruim, porque o momento da dúvida é o
+momento do risco.
 
-## Sinais
+## Falha mais grave: veredito errado
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+Se um roteiro com pedido de Pix para liberar saque sair como
+"parece legítimo", pare tudo: é defeito em `src/regras.js` ou nos
+sinais de `src/dados.js`. Reproduza com `npm test`, que trava os
+degraus da escada descritos pela Febraban, incluindo a variante do
+falso emprego com taxa de treinamento, uniforme ou exame. Correção de
+regra exige caso de teste novo com o roteiro exato que falhou, antes
+do conserto, para a regressão ficar provada.
 
-## Alerta por taxa de queima
+Veredito certo com explicação confusa também reprova: o resultado
+precisa nomear sinal por sinal, em linguagem de quem está assustado,
+e terminar com o roteiro de saída, não com sermão.
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa-de-queima.mjs`:
+## Página lenta, quebrada ou velha no aparelho
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+O site é PWA com service worker em `public/sw.js`: versão nova pode
+conviver com cache velho no aparelho de quem já visitou. Sintoma
+clássico é correção publicada e usuário vendo a tela antiga. Confira
+a versão do cache, teste em janela anônima e rode
+`npm run console-check`; console com erro em produção é defeito,
+mesmo com a tela aparentemente inteira. `npm run build` gera o
+pacote e `npm run preview` serve local na porta 4173 para conferir
+como o usuário vê, inclusive offline depois da primeira visita.
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+## Sinais de saúde que importam
 
-## Recuperação
+Disponibilidade pelo `uptime.yml` horário, orçamento de erro de 1%
+ao mês e alerta por taxa de queima em `docs/SLO.md`. Frescor das
+regras: alerta novo da Febraban ou variante nova do golpe sem regra
+correspondente reprova em `npm run check:frescor` até a fonte ser
+incorporada ou o texto retirado. Orçamento de performance cobrado em
+`npm run perf-budget`, porque aparelho simples e rede móvel são o
+cenário real de quem usa.
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+## Subida e retorno
 
-## Postmortem sem culpa
+Merge na main dispara o `pages.yml`; a confirmação é abrir o site,
+percorrer uma conferência completa de exemplo com pedido de Pix e ler
+o veredito final, e repetir com um caso legítimo para garantir que o
+site não condena todo mundo. Rollback é republicar o commit anterior
+pelo Pages, sem tocar dado do usuário, que vive só no aparelho dele.
+Regra errada, porém, corrige para frente com teste e registro: quem
+recebeu veredito errado precisa encontrar a correção, não um site
+silenciosamente revertido.
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
+## Escalação e contatos
 
-## Métricas por tipo de superfície
-
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+Mantenedor: Manoel Victor Duarte. Variante nova do golpe relatada por
+usuário entra como issue descrevendo o roteiro sem dado pessoal de
+ninguém: nunca peça print com nome, chave ou conversa identificável.
+Segurança do site segue o canal privado do `SECURITY.md`. Veredito
+errado confirmado escala no mesmo dia, na frente de qualquer fila.
