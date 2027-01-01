@@ -133,3 +133,29 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo de ML ou IA e sem conjunto de dados publicado; regras determinísticas com fonte, data e validade vigiadas por frescor. Veredito determinístico auditável dispensa cartão de modelo, e a avaliação humana amostral vale para mudança de regra, registrada no cartão de dados quando houver conjunto.
 
 - ESP-20 Observabilidade e incidente, 2026-12-23: PASSA com runbook centrado no veredito da escada do golpe e no cache do PWA offline; substitui o texto reprovado por semelhança com molde compartilhado.
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+HEAD base: 640da94a3f1d6bdd054fbfc986e294eb6ad55ed1. Superficie
+conferida arquivo a arquivo antes do veredito.
+
+- ESP-08 Desktop: N/A. Sem Electron nem empacotamento desktop; e
+  pagina web instalavel que roda no navegador.
+- ESP-09 IoT/embarcado: N/A. Nenhum firmware, sensor ou daemon em
+  aparelho neste repo.
+- ESP-10 Cloud/DevOps/SRE: PASSA. DiRT em docs/SLO.md com cenario
+  de pagina fora do ar e cache offline desatualizado.
+- ESP-11 Seguranca ofensiva: N/A. Sem conta: a conferencia nao tem
+  login e o texto sobre senha e o sinal do golpe, nao credencial
+  do produto; nao ha bloqueio a testar.
+- ESP-12 AppSec: PASSA. Revisao de desenho registrada aqui: a
+  decisao de nunca acessar o endereco digitado, tratando o site da
+  vaga so como texto, foi conferida contra os requisitos de nao
+  virar ferramenta de sondagem, de nao vazar a resposta de quem
+  confere e de nao prometer seguranca absoluta; o desenho atende
+  aos tres e nenhum achado ficou aberto.
+- ESP-13 Privacidade/LGPD: N/A. Sem controlador nem operador
+  tratando dado pessoal: as respostas ficam no aparelho de quem
+  confere e nada e enviado.
+- ESP-14 QA: PASSA. Ramificacoes de extrairHost, analisarSite e
+  validarEntrada em tests/a204-ramificacoes.test.js.
